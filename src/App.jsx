@@ -5,6 +5,7 @@ import Sidebar from './components/Sidebar';
 // import MyProfile from './components/MyProfile';
 import MyProfile from './components/MyProfile';
 import Header from './Header';
+import RouterComp from './router';
 
 export default function JoyOrderDashboardTemplate() {
   return (
@@ -12,8 +13,12 @@ export default function JoyOrderDashboardTemplate() {
       <CssBaseline />
       <Box sx={{ display: 'flex', minHeight: '100dvh' }}>
         <Sidebar />
+
+        <>
+          <RouterComp/>
+        </>
         <Header />
-        <Box
+        {/* <Box
           component="main"
           className="MainContent"
           sx={{
@@ -27,9 +32,9 @@ export default function JoyOrderDashboardTemplate() {
             gap: 1,
             overflow: 'auto',
           }}
-        >
-          <MyProfile />
-        </Box>
+        > */}
+          {/* <MyProfile /> */}
+        {/* </Box> */}
       </Box>
     </CssVarsProvider>
   );

@@ -33,6 +33,7 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import ColorSchemeToggle from './ColorSchemeToggle';
 import { closeSidebar } from '../utils';
 import ProfileImgComp from '../profileImg';
+import { Link } from 'react-router';
 function Toggler({
   defaultExpanded = false,
   renderToggle,
@@ -148,6 +149,7 @@ export default function Sidebar() {
             '--ListItem-radius': (theme) => theme.vars.radius.sm,
           }}
         >
+          <Link to={"/home"}>
           <ListItem>
             <ListItemButton>
               <HomeRoundedIcon />
@@ -156,28 +158,36 @@ export default function Sidebar() {
               </ListItemContent>
             </ListItemButton>
           </ListItem>
+          </Link>
 
+        <Link to={"dashboard"}>
           <ListItem>
-            <ListItemButton>
+            <ListItemButton selected>
               <DashboardRoundedIcon />
               <ListItemContent>
                 <Typography level="title-sm">Dashboard</Typography>
               </ListItemContent>
             </ListItemButton>
           </ListItem>
+        </Link>
 
+        <Link to={"order"}>
           <ListItem>
             <ListItemButton
               role="menuitem"
               component="a"
               href="/joy-ui/getting-started/templates/order-dashboard/"
             >
+        
               <ShoppingCartRoundedIcon />
               <ListItemContent>
                 <Typography level="title-sm">Orders</Typography>
               </ListItemContent>
             </ListItemButton>
           </ListItem>
+        </Link>
+
+        <Link to={"task"}>
           <ListItem nested>
             <Toggler
               renderToggle={({ open, setOpen }) => (
@@ -195,21 +205,13 @@ export default function Sidebar() {
               )}
             >
               <List sx={{ gap: 0.5 }}>
-                <ListItem sx={{ mt: 0.5 }}>
-                  <ListItemButton>All tasks</ListItemButton>
-                </ListItem>
-                <ListItem>
-                  <ListItemButton>Backlog</ListItemButton>
-                </ListItem>
-                <ListItem>
-                  <ListItemButton>In progress</ListItemButton>
-                </ListItem>
-                <ListItem>
-                  <ListItemButton>Done</ListItemButton>
-                </ListItem>
+  
               </List>
             </Toggler>
           </ListItem>
+      </Link>
+
+      <Link to={"messages"}>
           <ListItem>
             <ListItemButton
               role="menuitem"
@@ -225,6 +227,9 @@ export default function Sidebar() {
               </Chip>
             </ListItemButton>
           </ListItem>
+      </Link>
+
+      <Link to={"users"}>
           <ListItem nested>
             <Toggler
               defaultExpanded
@@ -243,18 +248,13 @@ export default function Sidebar() {
               )}
             >
               <List sx={{ gap: 0.5 }}>
-                <ListItem sx={{ mt: 0.5 }}>
-                  <ListItemButton selected>My profile</ListItemButton>
-                </ListItem>
-                <ListItem>
-                  <ListItemButton>Create a new user</ListItemButton>
-                </ListItem>
-                <ListItem>
-                  <ListItemButton>Roles & permission</ListItemButton>
-                </ListItem>
+                
+                
               </List>
             </Toggler>
           </ListItem>
+
+          </Link>
         </List>
         <List
           size="sm"
@@ -279,30 +279,7 @@ export default function Sidebar() {
             </ListItemButton>
           </ListItem>
         </List>
-        <Card
-          invertedColors
-          variant="soft"
-          color="warning"
-          size="sm"
-          sx={{ boxShadow: 'none' }}
-        >
-          <Stack
-            direction="row"
-            sx={{ justifyContent: 'space-between', alignItems: 'center' }}
-          >
-            <Typography level="title-sm">Used space</Typography>
-            <IconButton size="sm">
-              <CloseRoundedIcon />
-            </IconButton>
-          </Stack>
-          <Typography level="body-xs">
-            Your team has used 80% of your available space. Need more?
-          </Typography>
-          <LinearProgress variant="outlined" value={80} determinate sx={{ my: 1 }} />
-          <Button size="sm" variant="solid">
-            Upgrade plan
-          </Button>
-        </Card>
+
       </Box>
       <Divider />
       <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>

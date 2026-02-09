@@ -37,7 +37,7 @@ import BigProfileImgComp from '../bigProfileImg';
 
 export default function MyProfile() {
   return (
-    <Box sx={{ flex: 1, width: '100%' }}>
+    <Box sx={{ width: '100%' }}>
       <Box
         sx={{
           position: 'sticky',
@@ -118,7 +118,8 @@ export default function MyProfile() {
         spacing={4}
         sx={{
           display: 'flex',
-          maxWidth: '800px',
+          
+          maxWidth: '1300px',
           mx: 'auto',
           px: { xs: 2, md: 6 },
           py: { xs: 2, md: 3 },
